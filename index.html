@@ -2,275 +2,1262 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Melany ✨</title>
-  <!-- Efecto Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aventuras Mágicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    :root {
+      --cream: #F9F4EC;
+      --paper: #FFFDF9;
+      --terracotta: #B86545;
+      --terracotta-dark: #8F492E;
+      --gold: #C49A45;
+      --gold-bg: #FBF4E4;
+      --ink: #3B2E26;
+      --muted: #7C6B60;
+      --line: #E5D9C8;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: radial-gradient(circle at top, #1a0f2e, #0a0612);
-      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .botanical-left, .botanical-right {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.78;
+    }
+    .botanical-left { top: 48px; left: -14px; width: 92px; }
+    .botanical-right { top: 68px; right: -14px; width: 92px; }
+
+    #inviteScreen {
       min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 20px;
+      justify-content: center;
+      padding: 24px 18px;
+      position: relative;
+      z-index: 5;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .invite-envelope {
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 26px;
-      padding: 34px 26px;
-      max-width: 420px;
+      padding: 36px 24px;
+      max-width: 400px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-      animation: fadeIn 0.8s ease-out;
+      box-shadow: 0 16px 40px rgba(59, 46, 38, 0.09);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tag {
-      display: inline-block;
-      background: linear-gradient(135deg, rgba(255, 75, 145, 0.25), rgba(138, 75, 255, 0.25));
-      border: 1px solid rgba(255, 75, 145, 0.5);
-      color: #ff9ec6;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: 1.75rem;
+    .script-title {
+      font-family: 'Caveat', cursive;
+      font-size: 3.1rem;
       font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 14px;
-      color: #ffffff;
+      color: var(--terracotta-dark);
+      line-height: 0.95;
     }
 
-    h1 span {
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p.message {
-      color: #c4c4cc;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .event-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: left;
-      margin-bottom: 26px;
-    }
-
-    .event-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-size: 0.92rem;
-      color: #ececec;
-    }
-
-    .event-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .event-icon {
+    .italic-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
       font-size: 1.25rem;
+      color: var(--ink);
+      margin: 10px auto 20px;
+      max-width: 280px;
+      line-height: 1.3;
     }
 
-    .btn-main {
-      background: linear-gradient(135deg, #ff4b91, #8a4bff);
-      color: #ffffff;
-      border: none;
-      padding: 16px 24px;
-      font-size: 1rem;
-      font-weight: 600;
+    .invite-msg {
+      background: #F8F1E7;
+      border: 1px dashed #D7C4AC;
       border-radius: 16px;
-      width: 100%;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(255, 75, 145, 0.35);
-      transition: all 0.25s ease;
-    }
-
-    .btn-main:active {
-      transform: scale(0.98);
-    }
-
-    /* Modal Visor */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
       padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #54453B;
+      margin-bottom: 22px;
     }
 
-    .modal-box {
-      background: #14111c;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 480px;
-      height: 82vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    #appScreen {
+      display: none;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 18px 16px 100px;
+      position: relative;
+      z-index: 2;
     }
 
-    .modal-header {
-      padding: 16px 20px;
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 4px 10px;
+      color: var(--muted);
+      gap: 6px;
     }
 
-    .modal-header h3 {
-      font-size: 0.95rem;
+    .top-right-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .creator-pill-btn {
+      background: #F4ECE0;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 11px;
       font-weight: 600;
-      color: #f1f1f1;
-    }
-
-    .btn-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: #fff;
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
+      padding: 5px 10px;
+      border-radius: 99px;
       cursor: pointer;
-      font-size: 1.1rem;
-      line-height: 1;
     }
 
-    .pdf-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #ffffff;
+    .creator-pill-btn.active-mode {
+      background: #E8F4EA;
+      border-color: #7AA684;
+      color: #255732;
     }
 
-    .modal-footer {
-      padding: 14px;
+    .app-header {
       text-align: center;
-      background: #100d17;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
     }
 
-    .modal-footer a {
-      color: #ff758c;
-      text-decoration: none;
-      font-size: 0.86rem;
+    .chapter-card {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(59, 46, 38, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .chapter-sub {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .adventure-blur-wrap {
+      position: relative;
+      margin: 6px 0 10px;
+    }
+
+    .adventure-blurred-content {
+      filter: blur(6px);
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .adventure-unlock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      z-index: 3;
+    }
+
+    .btn-open-adventure {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EBD6 100%);
+      border: 1.5px solid var(--gold);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 46, 38, 0.14);
+    }
+
+    .trip-rsvp-box {
+      background: #FAF4EB;
+      border: 1px solid #E5D6C2;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 0 4px 12px;
+      text-align: center;
+    }
+
+    .rsvp-status {
+      font-size: 12.5px;
       font-weight: 600;
+      color: var(--terracotta-dark);
+      margin-bottom: 8px;
+    }
+
+    .rsvp-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-accept-trip {
+      background: linear-gradient(180deg, #C4714E 0%, #9E4E31 100%);
+      color: #FFFDF9;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-change-trip {
+      background: #FFFDF9;
+      color: var(--ink);
+      border: 1px solid #D5C3AC;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .change-request-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #6E5438;
+      background: #FFF8EC;
+      border: 1px dashed #DFC48C;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .creator-status-box {
+      background: #F6EFE4;
+      border: 1px solid #DFCDAE;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 0 4px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .creator-status-badge {
+      font-weight: 700;
+      color: var(--terracotta-dark);
+    }
+
+    .creator-requested-date {
+      margin-top: 6px;
+      font-size: 12px;
+      background: #FFF9EE;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: #5C4319;
+    }
+
+    .polaroid-trio {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 14px;
+      padding: 4px 0;
+    }
+
+    .polaroid-item {
+      background: #FFF;
+      padding: 5px 5px 18px;
+      border-radius: 3px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border: 1px solid #EAE2D6;
+      width: 32%;
+      cursor: pointer;
+      transition: transform 0.2s;
+      position: relative;
+    }
+
+    .polaroid-item:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid-item:nth-child(2) { transform: rotate(0deg) translateY(-4px); z-index: 2; }
+    .polaroid-item:nth-child(3) { transform: rotate(4deg); }
+
+    .polaroid-item img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #EFE7DC;
+    }
+
+    .polaroid-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--ink);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .handwritten-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: #5C4B40;
+      text-align: center;
+      margin: 6px 8px 12px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .song-card {
+      background: linear-gradient(135deg, #FFFDF8 0%, var(--gold-bg) 100%);
+      border: 1.5px solid #DFC48C;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(196, 154, 69, 0.14);
+      margin-top: 8px;
+    }
+
+    .song-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .song-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #4E3C2C;
+      line-height: 1.38;
+      white-space: pre-line;
+    }
+
+    .btn-terracotta {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 99px;
+      border: 1.5px solid #E5C799;
+      background: linear-gradient(180deg, #C4714E 0%, #9E4E31 100%);
+      color: #FFFDF9;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(158, 78, 49, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-small-action {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed var(--terracotta);
+      background: #FDF7F2;
+      color: var(--terracotta-dark);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-creator-verse {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: #FFF9EC;
+      color: #5E4212;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-prepare-next {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #3B2E26;
+      color: #FFFDF9;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      display: none;
+      justify-content: space-around;
+      padding: 10px 0 14px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--terracotta); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 26, 20, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-backdrop.active { display: flex; }
+
+    .modal-box {
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      position: relative;
+      z-index: 10000;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input, textarea {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #FFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 75px; }
+
+    .lightbox-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #1E1916;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="tag">Un detalle para ti</div>
-    <h1>Hola, <span>Melany</span> ✨</h1>
-    
-    <p class="message">
-      Me encanta compartir tiempo contigo y la buena vibra que siempre se arma. 
-      Pensé en un plan diferente para ir juntos y disfrutar de buena música.
-    </p>
+  <svg class="botanical-left" viewBox="0 0 100 300" fill="none">
+    <path d="M10 10 C 45 70, 50 150, 15 260" stroke="#7A825B" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="32" cy="45" rx="16" ry="7" transform="rotate(-25 32 45)" fill="#8E966D"/>
+    <ellipse cx="42" cy="95" rx="18" ry="8" transform="rotate(-15 42 95)" fill="#7A825B"/>
+    <ellipse cx="38" cy="150" rx="17" ry="7" transform="rotate(10 38 150)" fill="#9AA17A"/>
+    <ellipse cx="26" cy="205" rx="15" ry="7" transform="rotate(25 26 205)" fill="#7A825B"/>
+  </svg>
 
-    <div class="event-card">
-      <div class="event-item">
-        <span class="event-icon">📍</span>
-        <div><strong>Destino:</strong> Chicha 360</div>
+  <svg class="botanical-right" viewBox="0 0 100 300" fill="none">
+    <path d="M88 15 C 50 85, 55 170, 85 275" stroke="#8C7B65" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="62" cy="55" r="12" fill="#A39E84"/>
+    <circle cx="54" cy="115" r="14" fill="#8C9472"/>
+    <circle cx="64" cy="180" r="13" fill="#B59B7E"/>
+    <circle cx="72" cy="235" r="11" fill="#8C9472"/>
+  </svg>
+
+  <!-- 1. INVITACIÓN (SIEMPRE APARECE AL ABRIR EL LINK) -->
+  <section id="inviteScreen">
+    <div class="invite-envelope">
+      <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--terracotta); font-weight:700; margin-bottom:8px;">
+        Invitación Especial
       </div>
-      <div class="event-item">
-        <span class="event-icon">🎟️</span>
-        <div><strong>Pases:</strong> Tu boleto ya está asegurado</div>
+      <div class="script-title">Aventuras Mágicas</div>
+      <div class="italic-quote">“Mientras uno esté vivo, uno debe amar lo más que pueda”</div>
+      <div class="invite-msg">
+        Preparé este rincón mes a mes con nuestros lugares y planes. Aceptas la invitación, desbloqueas cada aventura, ves el lugar, la fecha y la hora, y luego disfrutamos de nuestras fotos y recuerdos.
       </div>
-      <div class="event-item">
-        <span class="event-icon">🎶</span>
-        <div><strong>Plan:</strong> Cantar, disfrutar y pasar una noche genial</div>
+      <button type="button" class="btn-terracotta" onclick="acceptInvite()">
+        Acepto la invitación ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. ÁLBUM PRINCIPAL -->
+  <main id="appScreen">
+    <div class="top-bar">
+      <span style="font-size:12px; font-weight:600;" id="syncBadge">📊 Sheets conectado</span>
+      <div class="top-right-actions">
+        <button type="button" class="creator-pill-btn" id="resetTestsBtn" style="display:none;" onclick="resetAllData()">
+          🔄 Reiniciar
+        </button>
+        <button type="button" class="creator-pill-btn" id="creatorModeBtn" onclick="handleCreatorToggle()">
+          🔐 Modo Creador
+        </button>
       </div>
     </div>
 
-    <button class="btn-main" id="btnOpen">Ver nuestra entrada 🎟️</button>
-  </div>
+    <div class="app-header">
+      <div class="script-title">Aventuras Mágicas</div>
+      <div class="italic-quote">“Mientras uno esté vivo, uno debe amar lo más que pueda”</div>
+    </div>
 
-  <!-- Modal con PDF -->
-  <div class="modal" id="modal">
+    <div id="chaptersList"></div>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-btn active" onclick="showInviteAgain()">💌</button>
+    <button type="button" class="nav-btn" id="navUploadBtn" style="display:none;" onclick="openActiveMonthModal()">📷</button>
+    <button type="button" class="nav-btn" onclick="handleCreatorToggle()">🔐</button>
+  </nav>
+
+  <!-- Modal Solicitar Cambio de Fecha y Hora (Melany) -->
+  <div class="modal-backdrop" id="changeDateModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>Tu pase al Chicha 360 ✨</h3>
-        <button class="btn-close" id="btnClose">&times;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.45rem;">Solicitar Cambio de Fecha y Hora</h3>
+        <button type="button" onclick="closeModal('changeDateModal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        ¿Qué día y hora te acomodarían mejor para este paseo?
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Fecha sugerida</label>
+          <input type="date" id="reqDateInput">
+        </div>
+        <div class="form-group">
+          <label>Hora sugerida</label>
+          <input type="time" id="reqTimeInput">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Comentario (opcional)</label>
+        <input type="text" id="reqReasonInput" placeholder="Ej: Mejor en la tarde...">
+      </div>
+      <button type="button" class="btn-terracotta" onclick="submitDateChangeRequest()">Enviar solicitud 💌</button>
+    </div>
+  </div>
+
+  <!-- Modal PIN del Creador -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.45rem;">Acceso del Creador</h3>
+        <button type="button" onclick="closeModal('pinModal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Ingresa tu clave secreta para subir fotos y preparar la siguiente aventura.
+      </p>
+      <div class="form-group">
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="Tu PIN secreto">
+      </div>
+      <button type="button" class="btn-terracotta" onclick="verifyPin()">Activar edición</button>
+    </div>
+  </div>
+
+  <!-- Modal Editar Mes Actual (SOLO Fecha, Hora, Notitas y Fotos — SIN cambiar lugar) -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem;" id="modalTitle">Pueblito Mágico 1</h3>
+        <button type="button" onclick="closeModal('editModal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
       </div>
 
-      <!-- Apunta directamente a tu PDF en el repositorio -->
-      <iframe src="entradas_chicha360.pdf#toolbar=0" class="pdf-frame" id="pdfFrame"></iframe>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label for="dateInput">Fecha del paseo</label>
+          <input type="date" id="dateInput">
+        </div>
+        <div class="form-group">
+          <label for="timeInput">Hora de recogida</label>
+          <input type="time" id="timeInput">
+        </div>
+      </div>
 
-      <div class="modal-footer">
-        <a href="entradas_chicha360.pdf" target="_blank">Toca aquí para ver o descargar la entrada completa</a>
+      <div class="form-group">
+        <label for="notesInput">Notitas del paseo</label>
+        <textarea id="notesInput" placeholder="Escribe una notita especial..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="photosInput">Subir fotos del paseo a Google Drive</label>
+        <input type="file" id="photosInput" accept="image/*" multiple>
+      </div>
+
+      <button type="button" class="btn-terracotta" id="saveAdventureBtn" onclick="saveChapter()">
+        Guardar cambios y fotos ✨
+      </button>
+      <div id="uploadingMsg" style="display:none; text-align:center; font-size:13px; color:var(--terracotta-dark); margin-top:10px; font-weight:600;">
+        Guardando en Google Sheets y Google Drive... ⏳
       </div>
     </div>
   </div>
 
-  <script>
-    const btnOpen = document.getElementById('btnOpen');
-    const btnClose = document.getElementById('btnClose');
-    const modal = document.getElementById('modal');
+  <!-- Modal Preparar Siguiente Pueblito Mágico (Solo cuando el anterior ya tiene fotos) -->
+  <div class="modal-backdrop" id="nextTownModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.45rem;" id="nextModalTitle">Preparar Pueblito Mágico 2</h3>
+        <button type="button" onclick="closeModal('nextTownModal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
 
-    function lanzarChispas() {
-      confetti({
-        particleCount: 70,
-        spread: 65,
-        origin: { y: 0.65 },
-        colors: ['#ff4b91', '#8a4bff', '#ffffff', '#ffd166']
+      <div class="form-group">
+        <label for="nextTownInput">Nombre del siguiente Pueblito Mágico (escríbelo tú mismo)</label>
+        <input type="text" id="nextTownInput" placeholder="Ej: Cotacachi, Patate, Zaruma, Mindo...">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label for="nextDateInput">Fecha</label>
+          <input type="date" id="nextDateInput">
+        </div>
+        <div class="form-group">
+          <label for="nextTimeInput">Hora de recogida</label>
+          <input type="time" id="nextTimeInput">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="nextNoteInput">Notita inicial para ella</label>
+        <textarea id="nextNoteInput" placeholder="Ej: SOLO ALÍSTATE PARA DISFRUTAR"></textarea>
+      </div>
+
+      <button type="button" class="btn-terracotta" id="saveNextBtn" onclick="saveNextAdventure()">
+        Activar siguiente aventura (difuminada) ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Visor de Foto en Grande -->
+  <div class="modal-backdrop" id="photoViewerModal" onclick="closeModal('photoViewerModal')">
+    <div class="modal-box" style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="viewerImg" class="lightbox-img" src="" alt="Recuerdo en grande">
+      <div id="viewerCaption" style="font-family:'Caveat',cursive; font-size:1.35rem; color:var(--ink);"></div>
+      <div id="viewerNote" style="font-size:13px; color:var(--muted); margin-top:4px;"></div>
+      <button type="button" class="btn-small-action" onclick="closeModal('photoViewerModal')">Cerrar</button>
+    </div>
+  </div>
+
+ <script>
+    // ==========================================
+    // CONFIGURACIÓN PERSONAL
+    // ==========================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOod5eg3zTikNfG0j2YNzIemrzkatGgrNFABtIzmHu8jlmcvOV_47fIHW87MTWCQrE/exec";
+    const ADMIN_PIN = "2307";
+    const STORAGE_KEY = "aventuras_magicas_chapters_v1";
+
+    const SONG_VERSES = [
+      "Estrofa 1: (Hace tiempo que no agarro a nadie de la mano)",
+      "Estrofa 2: (Hace tiempo que no diga, buenos días TE AMO.)",
+      "Estrofa 3: (Pega aquí la tercera estrofa)",
+      "Estrofa 4: (Pega aquí el coro)",
+      "Estrofa 5: (Pega aquí la quinta estrofa)",
+      "Estrofa 6: (Pega aquí la sexta estrofa)",
+      "Estrofa 7: (Pega aquí la séptima estrofa)",
+      "Estrofa 8: (Pega aquí la octava estrofa)",
+      "Estrofa 9: (Pega aquí la novena estrofa)",
+      "Estrofa 10: (Pega aquí la décima estrofa)",
+      "Estrofa 11: (Pega aquí la undécima estrofa)",
+      "Estrofa 12: (Pega aquí el cierre de la canción)"
+    ];
+
+    let isCreator = false;
+    let currentIdx = 0;
+    let nextIdxToPrepare = 1;
+
+    function createFreshChapters() {
+      return Array.from({ length: 12 }, (_, i) => ({
+        month: i + 1,
+        activeMonth: i === 0,
+        inviteAccepted: false,
+        adventureUnlocked: false,
+        tripAccepted: false,
+        changeRequest: null,
+        showVerseToGuest: false,
+        town: i === 0 ? "Misahuallí" : "",
+        date: i === 0 ? "2026-12-12" : "",
+        time: i === 0 ? "04:00" : "",
+        notes: i === 0 ? "SOLO ALÍSTATE PARA DISFRUTAR" : "",
+        photos: []
+      }));
+    }
+
+    function loadSavedChapters() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 12) return parsed;
+        }
+      } catch (e) {}
+      return createFreshChapters();
+    }
+
+    let state = {
+      inviteAccepted: false, // Siempre muestra la invitación al abrir el link
+      chapters: loadSavedChapters()
+    };
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.chapters));
+      } catch (e) {
+        console.warn("Límite de memoria local alcanzado (las fotos pesadas requieren conectar Google Drive).");
+      }
+    }
+
+    async function postToSheet(payload) {
+      if (!APPS_SCRIPT_URL.startsWith("http")) {
+        document.getElementById("syncBadge").textContent = "📱 Guardado local";
+        return null;
+      }
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("syncBadge").textContent = "📊 Sheets al día";
+        return await res.json();
+      } catch (e) {
+        document.getElementById("syncBadge").textContent = "📱 Guardado local";
+        return null;
+      }
+    }
+
+    function showInviteScreen() {
+      document.getElementById("inviteScreen").style.display = "flex";
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("bottomNav").style.display = "none";
+    }
+
+    function showInviteAgain() {
+      state.inviteAccepted = false;
+      showInviteScreen();
+    }
+
+    async function acceptInvite() {
+      state.inviteAccepted = true;
+      state.chapters[0].activeMonth = true;
+      state.chapters[0].inviteAccepted = true;
+      saveLocal();
+
+      document.getElementById("inviteScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      document.getElementById("bottomNav").style.display = "flex";
+      applyCreatorUI();
+      render();
+
+      await postToSheet({
+        eventType: "INVITE_ACCEPTED",
+        month: 1,
+        town: state.chapters[0].town,
+        date: state.chapters[0].date,
+        time: state.chapters[0].time,
+        notes: state.chapters[0].notes,
+        inviteAccepted: true,
+        activeMonth: true
+      });
+      await syncFromSheets();
+    }
+
+    async function unlockMonthAdventure(idx) {
+      const chap = state.chapters[idx];
+      chap.adventureUnlocked = true;
+      saveLocal();
+      render();
+      await postToSheet({
+        eventType: "ADVENTURE_UNLOCKED",
+        month: chap.month,
+        town: chap.town,
+        adventureUnlocked: true
       });
     }
 
-    btnOpen.addEventListener('click', () => {
-      lanzarChispas();
-      setTimeout(() => {
-        modal.style.display = 'flex';
-      }, 350);
-    });
+    async function acceptTrip(idx) {
+      const chap = state.chapters[idx];
+      chap.tripAccepted = true;
+      chap.changeRequest = null;
+      saveLocal();
+      render();
+      await postToSheet({
+        eventType: "TRIP_ACCEPTED",
+        month: chap.month,
+        town: chap.town,
+        tripAccepted: true,
+        clearChange: true
+      });
+    }
 
-    btnClose.addEventListener('click', () => {
-      modal.style.display = 'none';
-    });
+    function openChangeDateModal(idx) {
+      currentIdx = idx;
+      const chap = state.chapters[idx];
+      document.getElementById("reqDateInput").value = chap.changeRequest?.date || chap.date || "";
+      document.getElementById("reqTimeInput").value = chap.changeRequest?.time || chap.time || "";
+      document.getElementById("reqReasonInput").value = chap.changeRequest?.reason || "";
+      document.getElementById("changeDateModal").classList.add("active");
+    }
 
-    window.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.style.display = 'none';
+    async function submitDateChangeRequest() {
+      const chap = state.chapters[currentIdx];
+      const req = {
+        date: document.getElementById("reqDateInput").value,
+        time: document.getElementById("reqTimeInput").value,
+        reason: document.getElementById("reqReasonInput").value.trim()
+      };
+      chap.changeRequest = req;
+      chap.tripAccepted = false;
+      saveLocal();
+      closeModal("changeDateModal");
+      render();
+
+      await postToSheet({
+        eventType: "CHANGE_REQUEST",
+        month: chap.month,
+        town: chap.town,
+        tripAccepted: false,
+        changeRequest: req
+      });
+    }
+
+    async function toggleCreatorVerseVisibility(idx) {
+      if (!isCreator) return;
+      const chap = state.chapters[idx];
+      chap.showVerseToGuest = !chap.showVerseToGuest;
+      saveLocal();
+      render();
+      await postToSheet({
+        eventType: "TOGGLE_VERSE",
+        month: chap.month,
+        town: chap.town,
+        showVerseToGuest: chap.showVerseToGuest
+      });
+    }
+
+    async function resetAllData() {
+      if (!isCreator) return;
+      if (!confirm("¿Reiniciar todos los datos de pruebas (local y Google Sheets)?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = { inviteAccepted: false, chapters: createFreshChapters() };
+      await postToSheet({ resetAll: true });
+      showInviteScreen();
+    }
+
+    function handleCreatorToggle() {
+      if (isCreator) {
+        isCreator = false;
+        applyCreatorUI();
+        render();
+        return;
       }
-    });
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.add("active");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isCreator = true;
+        closeModal("pinModal");
+        applyCreatorUI();
+        render();
+      } else {
+        alert("PIN incorrecto.");
+      }
+    }
+
+    function applyCreatorUI() {
+      const btn = document.getElementById("creatorModeBtn");
+      const navUpload = document.getElementById("navUploadBtn");
+      const resetBtn = document.getElementById("resetTestsBtn");
+
+      if (isCreator) {
+        btn.textContent = "🔓 Editando (Salir)";
+        btn.classList.add("active-mode");
+        navUpload.style.display = "inline-block";
+        resetBtn.style.display = "inline-block";
+      } else {
+        btn.textContent = "🔐 Modo Creador";
+        btn.classList.remove("active-mode");
+        navUpload.style.display = "none";
+        resetBtn.style.display = "none";
+      }
+    }
+
+    async function syncFromSheets() {
+      if (!APPS_SCRIPT_URL.startsWith("http")) {
+        document.getElementById("syncBadge").textContent = "📱 Guardado local";
+        return;
+      }
+      document.getElementById("syncBadge").textContent = "🔄 Cargando Sheets...";
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success" && data.chapters) {
+          Object.keys(data.chapters).forEach(m => {
+            const idx = parseInt(m, 10) - 1;
+            const remote = data.chapters[m];
+            if (state.chapters[idx]) {
+              state.chapters[idx].town = remote.town || state.chapters[idx].town;
+              state.chapters[idx].date = remote.date || state.chapters[idx].date;
+              state.chapters[idx].time = remote.time || state.chapters[idx].time;
+              state.chapters[idx].notes = remote.notes || state.chapters[idx].notes;
+              state.chapters[idx].inviteAccepted = Boolean(remote.inviteAccepted);
+              state.chapters[idx].adventureUnlocked = Boolean(remote.adventureUnlocked);
+              state.chapters[idx].tripAccepted = Boolean(remote.tripAccepted);
+              state.chapters[idx].changeRequest = remote.changeRequest || null;
+              state.chapters[idx].showVerseToGuest = Boolean(remote.showVerseToGuest);
+              state.chapters[idx].activeMonth = idx === 0 ? true : Boolean(remote.activeMonth);
+              if (remote.photos && remote.photos.length > 0) {
+                state.chapters[idx].photos = remote.photos;
+              }
+            }
+          });
+          saveLocal();
+          render();
+        }
+        document.getElementById("syncBadge").textContent = "📊 Sheets al día";
+      } catch (e) {
+        document.getElementById("syncBadge").textContent = "📱 Guardado local";
+      }
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "Por definir";
+      const parts = dateStr.split("-");
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return dateStr;
+    }
+
+    function formatDisplayTime(timeStr) {
+      if (!timeStr) return "Por definir";
+      const [hStr, mStr] = timeStr.split(":");
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? "pm" : "am";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      const hPad = h < 10 ? `0${h}` : `${h}`;
+      return `${h <= 12 ? hPad : (h12 < 10 ? "0" + h12 : h12)}h${mStr} ${ampm}`;
+    }
+
+    function buildCreatorStatusBox(chap) {
+      const inviteLabel = chap.inviteAccepted ? "💌 Invitación aceptada" : "💌 Invitación pendiente";
+      if (chap.tripAccepted) {
+        return `
+          <div class="creator-status-box">
+            <div class="creator-status-badge">✅ Ya aceptó el paseo</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:3px;">${inviteLabel}</div>
+          </div>
+        `;
+      }
+      if (chap.changeRequest) {
+        const reqDate = formatDisplayDate(chap.changeRequest.date);
+        const reqTime = chap.changeRequest.time ? ` a las ${formatDisplayTime(chap.changeRequest.time)}` : "";
+        const reqReason = chap.changeRequest.reason ? ` — “${chap.changeRequest.reason}”` : "";
+        return `
+          <div class="creator-status-box">
+            <div class="creator-status-badge">🗓️ Solicitó cambio de fecha y hora</div>
+            <div class="creator-requested-date">
+              Para: <strong>${reqDate}${reqTime}</strong>${reqReason}
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${inviteLabel}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="creator-status-box">
+          <div style="color:var(--muted);">⏳ Aún no ha respondido este paseo</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">${inviteLabel}</div>
+        </div>
+      `;
+    }
+
+    function buildGuestRsvpBox(chap, idx) {
+      let rsvpStatusText = "Invitación lista para confirmar";
+      if (chap.tripAccepted) {
+        rsvpStatusText = "✅ Paseo aceptado";
+      } else if (chap.changeRequest) {
+        rsvpStatusText = "🗓️ Cambio de fecha y hora solicitado";
+      }
+
+      const changeRequestHtml = chap.changeRequest
+        ? `<div class="change-request-note">
+             Sugerencia: <strong>${formatDisplayDate(chap.changeRequest.date)}</strong> ${chap.changeRequest.time ? `a las <strong>${formatDisplayTime(chap.changeRequest.time)}</strong>` : ""}
+             ${chap.changeRequest.reason ? `— “${chap.changeRequest.reason}”` : ""}
+           </div>`
+        : "";
+
+      return `
+        <div class="trip-rsvp-box">
+          <div class="rsvp-status">${rsvpStatusText}</div>
+          <div class="rsvp-actions">
+            <button type="button" class="btn-accept-trip" onclick="acceptTrip(${idx})">✅ Acepto</button>
+            <button type="button" class="btn-change-trip" onclick="openChangeDateModal(${idx})">🗓️ Solicitar cambio</button>
+          </div>
+          ${changeRequestHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      const container = document.getElementById("chaptersList");
+      container.innerHTML = "";
+
+      state.chapters.forEach((chap, idx) => {
+        if (!chap.activeMonth) return;
+
+        const card = document.createElement("div");
+        card.className = "chapter-card";
+
+        const townName = chap.town || "Por definir";
+        const displayPhotos = chap.photos.length ? chap.photos.slice(-3) : ["", "", ""];
+        const polaroidsHtml = displayPhotos.map((url, pIdx) => `
+          <div class="polaroid-item" onclick="${url ? `openPhotoViewer('${url}', '${townName.replace(/'/g, "\\'")}', '${(chap.notes || "").replace(/'/g, "\\'")}')` : (isCreator ? `openEditModal(${idx})` : "")}">
+            ${url
+              ? `<img src="${url}" alt="Recuerdo ${pIdx + 1}">`
+              : `<div style="aspect-ratio:4/5; background:#F3ECE1; display:flex; align-items:center; justify-content:center; color:#B4A392; font-size:18px;">✨</div>`
+            }
+            <div class="polaroid-label">${townName}</div>
+          </div>
+        `).join("");
+
+        const rsvpSectionHtml = isCreator
+          ? buildCreatorStatusBox(chap)
+          : buildGuestRsvpBox(chap, idx);
+
+        const verseSectionHtml = chap.showVerseToGuest
+          ? `<div class="song-card">
+               <div class="song-card-header">
+                 <span>Card de Canción • Ojitos Lindos</span>
+                 <span>🗝️</span>
+               </div>
+               <div class="song-verse">${SONG_VERSES[idx]}</div>
+             </div>`
+          : "";
+
+        const innerBodyHtml = `
+          <div class="chapter-heading">Pueblito Mágico ${chap.month}: ${townName}</div>
+          <div class="chapter-sub">
+            📅 Fecha: <strong>${formatDisplayDate(chap.date)}</strong><br>
+            ⏰ Hora de recogida: <strong>${formatDisplayTime(chap.time)}</strong>
+          </div>
+          ${rsvpSectionHtml}
+          <div class="polaroid-trio">${polaroidsHtml}</div>
+          <div class="handwritten-note">
+            ${chap.notes ? `“${chap.notes}”` : "SOLO ALÍSTATE PARA DISFRUTAR"}
+          </div>
+          ${verseSectionHtml}
+        `;
+
+        const adventureBlockHtml = !chap.adventureUnlocked
+          ? `<div class="adventure-blur-wrap">
+               <div class="adventure-blurred-content">${innerBodyHtml}</div>
+               <div class="adventure-unlock-overlay">
+                 <button type="button" class="btn-open-adventure" onclick="unlockMonthAdventure(${idx})">
+                   🔓 ${idx === 0 ? "Desbloquea la primera aventura" : `Desbloquea el Pueblito Mágico ${chap.month}`}
+                 </button>
+               </div>
+             </div>`
+          : innerBodyHtml;
+
+        const nextChap = state.chapters[idx + 1];
+        const prepareNextBtnHtml = (isCreator && chap.photos.length > 0 && nextChap && !nextChap.activeMonth)
+          ? `<button type="button" class="btn-prepare-next" onclick="openNextTownModal(${idx + 1})">
+               ✨ Elegir y preparar Pueblito Mágico ${chap.month + 1}
+             </button>`
+          : "";
+
+        const creatorControlsHtml = isCreator
+          ? `<button type="button" class="btn-creator-verse" onclick="toggleCreatorVerseVisibility(${idx})">
+               ${chap.showVerseToGuest ? "🙈 Ocultar estrofa del Mes " + chap.month : "🎶 Mostrar estrofa del Mes " + chap.month}
+             </button>
+             <button type="button" class="btn-small-action" onclick="openEditModal(${idx})">
+               📸 Subir Fotos / Editar Fecha, Hora y Notita
+             </button>
+             ${prepareNextBtnHtml}`
+          : "";
+
+        card.innerHTML = adventureBlockHtml + creatorControlsHtml;
+        container.appendChild(card);
+      });
+    }
+
+    function openEditModal(idx) {
+      if (!isCreator) return;
+      currentIdx = idx;
+      const chap = state.chapters[idx];
+      document.getElementById("modalTitle").textContent = `Pueblito Mágico ${chap.month}: ${chap.town}`;
+      document.getElementById("dateInput").value = chap.date || "";
+      document.getElementById("timeInput").value = chap.time || "";
+      document.getElementById("notesInput").value = chap.notes || "";
+      document.getElementById("photosInput").value = "";
+      document.getElementById("editModal").classList.add("active");
+    }
+
+    function openNextTownModal(nextIdx) {
+      if (!isCreator) return;
+      nextIdxToPrepare = nextIdx;
+      document.getElementById("nextModalTitle").textContent = `Preparar Pueblito Mágico ${nextIdx + 1}`;
+      document.getElementById("nextTownInput").value = "";
+      document.getElementById("nextDateInput").value = "";
+      document.getElementById("nextTimeInput").value = "";
+      document.getElementById("nextNoteInput").value = "SOLO ALÍSTATE PARA DISFRUTAR";
+      document.getElementById("nextTownModal").classList.add("active");
+    }
+
+    async function saveNextAdventure() {
+      if (!isCreator) return;
+      const town = document.getElementById("nextTownInput").value.trim();
+      if (!town) {
+        alert("Escribe el nombre del siguiente Pueblito Mágico.");
+        return;
+      }
+      const nextChap = state.chapters[nextIdxToPrepare];
+      nextChap.town = town;
+      nextChap.date = document.getElementById("nextDateInput").value;
+      nextChap.time = document.getElementById("nextTimeInput").value;
+      nextChap.notes = document.getElementById("nextNoteInput").value.trim();
+      nextChap.activeMonth = true;
+      nextChap.adventureUnlocked = false;
+      saveLocal();
+
+      await postToSheet({
+        eventType: "PREPARE_NEXT_ADVENTURE",
+        month: nextChap.month,
+        town: nextChap.town,
+        date: nextChap.date,
+        time: nextChap.time,
+        notes: nextChap.notes,
+        activeMonth: true,
+        adventureUnlocked: false
+      });
+
+      closeModal("nextTownModal");
+      render();
+      alert(`¡Listo! Pueblito Mágico ${nextChap.month} (${town}) quedó armado y difuminado para Melany.`);
+    }
+
+    function openActiveMonthModal() {
+      if (!isCreator) return;
+      const lastActive = [...state.chapters].reverse().findIndex(c => c.activeMonth);
+      const idx = lastActive >= 0 ? state.chapters.length - 1 - lastActive : 0;
+      openEditModal(idx);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function openPhotoViewer(url, town, note) {
+      document.getElementById("viewerImg").src = url;
+      document.getElementById("viewerCaption").textContent = town;
+      document.getElementById("viewerNote").textContent = note || "";
+      document.getElementById("photoViewerModal").classList.add("active");
+    }
+
+    async function saveChapter() {
+      if (!isCreator) return;
+      const chap = state.chapters[currentIdx];
+      chap.date = document.getElementById("dateInput").value;
+      chap.time = document.getElementById("timeInput").value;
+      chap.notes = document.getElementById("notesInput").value.trim();
+
+      const files = document.getElementById("photosInput").files;
+      const msg = document.getElementById("uploadingMsg");
+      const btn = document.getElementById("saveAdventureBtn");
+
+      msg.style.display = "block";
+      btn.disabled = true;
+
+      if (files.length > 0) {
+        for (let file of files) {
+          const base64 = await toBase64(file);
+          const result = await postToSheet({
+            eventType: "UPLOAD_PHOTO",
+            month: chap.month,
+            town: chap.town,
+            date: chap.date,
+            time: chap.time,
+            notes: chap.notes,
+            fileName: file.name,
+            mimeType: file.type,
+            imageBase64: base64,
+            activeMonth: true
+          });
+          chap.photos.push(result && result.url ? result.url : base64);
+        }
+      } else {
+        await postToSheet({
+          eventType: "SAVE_PLAN",
+          month: chap.month,
+          town: chap.town,
+          date: chap.date,
+          time: chap.time,
+          notes: chap.notes,
+          activeMonth: true
+        });
+      }
+
+      saveLocal();
+      msg.style.display = "none";
+      btn.disabled = false;
+      closeModal("editModal");
+      render();
+    }
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = err => reject(err);
+      });
+    }
+
+    showInviteScreen();
   </script>
 </body>
 </html>
